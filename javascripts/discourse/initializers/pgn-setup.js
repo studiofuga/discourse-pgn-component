@@ -43,6 +43,7 @@ const MODES = {
   board: "pgnBoard",
   print: "pgnPrint",
   puzzle: "pgnPuzzle",
+  training: "pgnTraining",
 };
 
 function chooseMode(blockMode, isFen) {
