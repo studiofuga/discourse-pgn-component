@@ -1,3 +1,14 @@
+layout:
+  default: top
+  description: "Default layout of the moves around the board. lichess needs a PgnViewer build that includes it."
+  type: enum
+  choices:
+    - top
+    - bottom
+    - left
+    - right
+    - lichess
+
 theme:
   default: normal
   type: enum

@@ -12,5 +12,5 @@ if [ -r "$ZIP" ] ; then
 	rm "$ZIP"
 fi
 
-zip -r "$ZIP" --exclude=.git/* --exclude=pack.sh .
+zip -r "$ZIP" . --exclude ".git/*" --exclude ".idea/*" --exclude ".claude/*" --exclude "*.sh" --exclude "*.zip"
 

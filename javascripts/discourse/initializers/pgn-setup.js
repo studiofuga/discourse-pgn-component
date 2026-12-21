@@ -11,6 +11,15 @@ function dashToCamel(str) {
   }).join('');
 }
 
+// Layouts known to PgnViewer (see Layout in pgn-viewer src/types.ts).
+// "lichess" needs a PgnViewer build that includes it (see prepare-pgnviewer.sh).
+const LAYOUTS = ["top", "bottom", "left", "right", "lichess"];
+
+function chooseLayout(blockLayout) {
+  const layout = (blockLayout || settings.layout || "").toLowerCase();
+  return LAYOUTS.includes(layout) ? layout : undefined;
+}
+
 function isFenString(str) {
   const fenRegex = new RegExp("([^/]+\\/){5}.+");
   return fenRegex.test(str);
@@ -78,6 +87,12 @@ function renderPgn(elem) {
     args.pieceStyle = config.pieceStyle || settings.piece_style;
     args.theme = config.theme || settings.theme;
     args.locale = config.locale || settings.locale;
+    if (!boardOnly) {
+      const layout = chooseLayout(config.layout);
+      if (layout) {
+        args.layout = layout;
+      }
+    }
     if (typeof config.orientation !== 'undefined') {
       args.orientation = config.orientation;
     }

@@ -20,6 +20,28 @@ For example:
     1. e4 e5 2. Nf3 Nc6
     ```
 
+### Settings
+
+In the component settings you can choose the defaults for every board: `layout` (top, bottom, left, right, lichess), `theme`, `piece_style`, `locale`, `marker` and `inner_coords`. Each one can be overridden per block, see below.
+
+### Updating PgnViewer
+
+The PgnViewer bundle lives in `javascripts/discourse/lib/dist.js`. `prepare-pgnviewer.sh` rebuilds it and applies the patches Discourse needs (ES module and CSP compatibility):
+
+    # from a git repository, optionally a branch, tag or commit
+    ./prepare-pgnviewer.sh --git https://github.com/mliebelt/pgn-viewer.git --ref main
+
+    # from a local checkout (uncommitted changes included; the folder is copied, not touched)
+    ./prepare-pgnviewer.sh --path ../pgn-viewer
+    ./prepare-pgnviewer.sh --path ../pgn-viewer --in-place   # build inside it, reusing node_modules
+
+    # a published release from npm
+    ./prepare-pgnviewer.sh --npm 1.8.3
+
+Building needs git, node and npm with access to the npm registry. The first line of `dist.js` records where the bundle was built from. Then run `./pack.sh` to make the zip to upload.
+
+The `lichess` layout is not in a published PgnViewer release yet: build from a checkout that has it.
+
 ### Block parameters
 
 The component can be configured on a per-block bases. A single parameter `config` can be specified in the pgn code block, with a strict format.
@@ -33,6 +55,8 @@ The following keys are recognized:
 - `piece-style`: The style for the pieces. It can be one between: merida, case, wikipedia, alpha, uscf, condal, maya, leipzig
 
 - `locale`: the locale for the moves, translated by the component.
+
+- `layout`: where the moves are placed around the board. One of: top, bottom, left, right, lichess. The default comes from the `layout` setting of the component. `lichess` puts the moves as a grid at the right of the board, big navigation buttons below it and the comments in a panel at the bottom. Ignored for FEN positions (board only).
 
 - `orientation`: to rotate the board and set the black pieces on the bottom, set it to `black`, or `white` to have non rotated board.
 
