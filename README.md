@@ -56,6 +56,14 @@ The following keys are recognized:
 
 - `locale`: the locale for the moves, translated by the component.
 
+- `mode`: how the game is shown. One of:
+  - `view` (default): the game with the moves, to play through it;
+  - `board`: only the board, at the given position (the default for a bare FEN);
+  - `print`: a printable version, with the moves and the diagrams, without buttons;
+  - `puzzle`: the reader has to find the moves of the game. Put the starting position in the `FEN` header of the PGN.
+
+  For example `config=mode:puzzle`.
+
 - `layout`: where the moves are placed around the board. One of: top, bottom, left, right, lichess. The default comes from the `layout` setting of the component. `lichess` puts the moves as a grid at the right of the board, big navigation buttons below it and the comments in a panel at the bottom. Ignored for FEN positions (board only).
 
 - `orientation`: to rotate the board and set the black pieces on the bottom, set it to `black`, or `white` to have non rotated board.

@@ -37,9 +37,29 @@ function chooseLayout(blockLayout) {
   return LAYOUTS.includes(layout) ? layout : undefined;
 }
 
+// Block `mode` -> PgnViewer function. No mode means "view" (or "board" for a bare FEN).
+const MODES = {
+  view: "pgnView",
+  board: "pgnBoard",
+  print: "pgnPrint",
+  puzzle: "pgnPuzzle",
+};
+
+function chooseMode(blockMode, isFen) {
+  const mode = (blockMode || "").toLowerCase();
+  if (MODES[mode]) return mode;
+  if (mode) {
+    // eslint-disable-next-line no-console
+    console.warn(`discourse-pgn: unknown mode "${blockMode}", using the default`);
+  }
+  return isFen ? "board" : "view";
+}
+
+// A bare FEN: the 8 ranks, then optionally the other fields, on a single line.
+// A PGN with a [FEN "..."] header (puzzles!) is not a FEN.
 function isFenString(str) {
-  const fenRegex = new RegExp("([^/]+\\/){5}.+");
-  return fenRegex.test(str);
+  const fenRegex = /^[pnbrqkPNBRQK1-8]+(\/[pnbrqkPNBRQK1-8]+){7}(\s+\S+)*$/;
+  return fenRegex.test((str || "").trim());
 }
 
 function parseConfig(configString) {
@@ -90,13 +110,14 @@ function renderPgn(elem) {
     // Verifica che l'elemento sia ancora nel DOM
     if (!document.getElementById(elem.id)) return;
 
-    let boardOnly = false;
     const config = parseConfig(configData);
+    const isFen = isFenString(content);
+    const mode = chooseMode(config.mode, isFen);
+    const boardOnly = mode === "board";
     let args = {};
 
-    if (isFenString(content)) {
+    if (isFen) {
       args.position = content;
-      boardOnly = true;
     } else {
       args.pgn = content;
     }
@@ -118,11 +139,7 @@ function renderPgn(elem) {
       args.colorMarker = "circle";
     }
 
-    if (boardOnly) {
-      PGNV.pgnBoard(elem.id, args);
-    } else {
-      PGNV.pgnView(elem.id, args);
-    }
+    PGNV[MODES[mode]](elem.id, args);
   })).catch((e) => {
     // eslint-disable-next-line no-console
     console.error("discourse-pgn: cannot load PgnViewer", e);
