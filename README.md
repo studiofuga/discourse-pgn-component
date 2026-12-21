@@ -22,7 +22,7 @@ For example:
 
 ### Settings
 
-In the component settings you can choose the defaults for every board: `layout` (top, bottom, left, right, lichess), `theme`, `piece_style`, `locale`, `marker` and `inner_coords`. Each one can be overridden per block, see below.
+In the component settings you can choose the defaults for every board: `layout` (top, bottom, left, right, lichess), `board_size`, `moves_width`, `moves_gap`, `theme`, `piece_style`, `locale`, `marker` and `inner_coords`. Each one can be overridden per block, see below.
 
 ### Updating PgnViewer
 
@@ -65,6 +65,18 @@ The following keys are recognized:
   For example `config=mode:puzzle`.
 
 - `layout`: where the moves are placed around the board. One of: top, bottom, left, right, lichess. The default comes from the `layout` setting of the component. `lichess` puts the moves as a grid at the right of the board, big navigation buttons below it and the comments in a panel at the bottom. Ignored for FEN positions (board only).
+
+- `board-size`: size of the board, e.g. `400px` (a bare number means pixels). Default from the `board_size` setting.
+
+- `moves-width`: width of the moves table in the left, right and lichess layouts, e.g. `300px`. Default from the `moves_width` setting.
+
+- `moves-height`: height of the moves in the top and bottom layouts, e.g. `200px`.
+
+- `width`: total width of the viewer (board plus moves), e.g. `640px`.
+
+- `gap`: space between the board and the moves table in the left, right and lichess layouts, e.g. `24px` or `1.5em`. Default from the `moves_gap` setting.
+
+  For example `config=layout:lichess;board-size:400;moves-width:320;gap:24px`.
 
 - `orientation`: to rotate the board and set the black pieces on the bottom, set it to `black`, or `white` to have non rotated board.
 

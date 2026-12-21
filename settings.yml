@@ -9,6 +9,21 @@ layout:
     - right
     - lichess
 
+board_size:
+  default: ""
+  type: string
+  description: "Size of the board, e.g. 360px. Empty: PgnViewer default (320px)."
+
+moves_width:
+  default: "300px"
+  type: string
+  description: "Width of the moves table in the left, right and lichess layouts, e.g. 300px. Empty: PgnViewer default (computed from the board size)."
+
+moves_gap:
+  default: "16px"
+  type: string
+  description: "Space between the board and the moves table in the left, right and lichess layouts, e.g. 16px or 1em."
+
 theme:
   default: normal
   type: enum

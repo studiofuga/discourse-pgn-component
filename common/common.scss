@@ -1,0 +1,15 @@
+// Space between the board and the moves table (setting moves_gap, block config gap).
+// PgnViewer gives the viewer the exact width of board plus moves: let it grow by
+// the gap instead of squeezing the moves.
+.cooked .pgnvjs.layout-lichess,
+.cooked .pgnvjs.layout-left,
+.cooked .pgnvjs.layout-right {
+  column-gap: var(--pgn-moves-gap, 0);
+  width: max-content !important;
+  max-width: 100%;
+}
+
+// With a gap the moves table is detached from the board: give it back its left border.
+.cooked .pgnvjs.layout-lichess .moves {
+  border-left: 1px solid var(--gray-300, #d1d5db);
+}

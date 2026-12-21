@@ -57,6 +57,15 @@ function chooseMode(blockMode, isFen) {
 
 // A bare FEN: the 8 ranks, then optionally the other fields, on a single line.
 // A PGN with a [FEN "..."] header (puzzles!) is not a FEN.
+// Sizes: a number means pixels ("300" -> "300px"). PgnViewer computes its grid in
+// pixels, so board-size, moves-width, moves-height and width should be px.
+function cssSize(value) {
+  const v = (value || "").toString().trim();
+  if (/^\d+(\.\d+)?$/.test(v)) return `${v}px`;
+  if (/^\d+(\.\d+)?(px|em|rem|%|vw)$/.test(v)) return v;
+  return undefined;
+}
+
 function isFenString(str) {
   const fenRegex = /^[pnbrqkPNBRQK1-8]+(\/[pnbrqkPNBRQK1-8]+){7}(\s+\S+)*$/;
   return fenRegex.test((str || "").trim());
@@ -131,6 +140,21 @@ function renderPgn(elem) {
         args.layout = layout;
       }
     }
+    // Sizes: block config first, then the component settings.
+    const boardSize = cssSize(config.boardSize || settings.board_size);
+    const movesWidth = cssSize(config.movesWidth || settings.moves_width);
+    const movesHeight = cssSize(config.movesHeight);
+    const width = cssSize(config.width);
+    if (boardSize) args.boardSize = boardSize;
+    if (movesWidth && !boardOnly) args.movesWidth = movesWidth;
+    if (movesHeight && !boardOnly) args.movesHeight = movesHeight;
+    if (width) args.width = width;
+    // Space between board and moves, used by common/common.scss
+    const gap = cssSize(config.gap || settings.moves_gap);
+    if (gap) {
+      elem.style.setProperty("--pgn-moves-gap", gap);
+    }
+
     if (typeof config.orientation !== 'undefined') {
       args.orientation = config.orientation;
     }
