@@ -78,3 +78,24 @@ marker:
 inner_coords:
   default: false
   type: bool
+
+show_players:
+  default: true
+  type: bool
+  description: "Show the names of the players (White and Black headers of the PGN) above and below the board. Per block: headers:true / headers:false."
+
+comment_box:
+  default: expandable
+  type: enum
+  description: "Comments panel of the lichess layout. fixed: always comment_box_lines lines high. expandable: grows up to comment_box_lines lines, never shrinks. toggle: the reader shows / hides it."
+  choices:
+    - expandable
+    - fixed
+    - toggle
+
+comment_box_lines:
+  default: 4
+  type: integer
+  min: 1
+  max: 30
+  description: "Lines of the comments panel (lichess layout), see comment_box."

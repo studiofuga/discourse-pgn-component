@@ -74,7 +74,7 @@ The following keys are recognized:
   - `board`: only the board, at the given position (the default for a bare FEN);
   - `print`: a printable version, with the moves and the diagrams, without buttons;
   - `puzzle`: the reader has to find the moves of the game. Put the starting position in the `FEN` header of the PGN.
-  - `training`: like `puzzle`, but a wrong move is not corrected. The reader plays all the moves of the line (both sides); only after the last one it is shown whether the line is right or wrong, without saying which move was wrong. The comments of the PGN are shown only after the line was completed, or with the solution. Buttons: start again, take back, show the solution.
+  - `training`: like `puzzle`, but a wrong move is not corrected. The reader plays all the moves of the line (both sides); only after the last one it is shown whether the line is right or wrong, without saying which move was wrong. The comments of the PGN are shown only with the solution. When the line is completed, the board becomes a normal viewer (like `view`) of the whole game, with variations and comments. Buttons: start again, take back, show the solution.
 
   For example `config=mode:puzzle`.
 
@@ -91,6 +91,19 @@ The following keys are recognized:
 - `gap`: space between the board and the moves table in the left, right and lichess layouts, e.g. `24px` or `1.5em`. Default from the `moves_gap` setting.
 
   For example `config=layout:lichess;board-size:400;moves-width:320;gap:24px`.
+
+- `headers`: `true` or `false`, show the names of the players (the `White` and `Black` headers of the PGN) above and below the board. Default from the `show_players` setting.
+
+- `comment-box`: the comments panel of the lichess layout, which never shrinks or disappears while moving through the game (the page would jump). One of:
+  - `expandable` (default): grows with the comments, up to `comment-box-lines` lines (then it scrolls), never shrinks;
+  - `fixed`: always `comment-box-lines` lines high;
+  - `toggle`: the reader shows or hides the comments with a click on its title.
+
+  Default from the `comment_box` setting. A game without any comment has no panel.
+
+- `comment-box-lines`: lines of the comments panel, see `comment-box`. Default from the `comment_box_lines` setting (4).
+
+  For example `config=layout:lichess;comment-box:fixed;comment-box-lines:3`.
 
 - `orientation`: to rotate the board and set the black pieces on the bottom, set it to `black`, or `white` to have non rotated board.
 

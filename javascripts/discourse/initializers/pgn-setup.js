@@ -173,6 +173,20 @@ function renderPgn(elem) {
       elem.style.setProperty("--pgn-moves-gap", gap);
     }
 
+    // Names of the players (headers of the PGN), not for a bare board
+    if (!boardOnly) {
+      args.headers = typeof config.headers !== "undefined" ? config.headers !== "false" : settings.show_players;
+    }
+    // Comments panel of the lichess layout: never shrinks while moving
+    const commentBox = (config.commentBox || settings.comment_box || "").toLowerCase();
+    if (["fixed", "expandable", "toggle"].includes(commentBox)) {
+      args.commentBox = commentBox;
+    }
+    const commentBoxLines = parseInt(config.commentBoxLines || settings.comment_box_lines, 10);
+    if (commentBoxLines > 0) {
+      args.commentBoxLines = commentBoxLines;
+    }
+
     if (typeof config.orientation !== 'undefined') {
       args.orientation = config.orientation;
     }
