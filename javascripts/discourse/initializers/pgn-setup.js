@@ -1,7 +1,24 @@
 import { later } from "@ember/runloop";
 import { withPluginApi } from "discourse/lib/plugin-api";
 import I18n from "I18n";
-import "../lib/dist";
+import loadScript from "discourse/lib/load-script";
+
+// The PgnViewer bundle is a theme asset (assets/pgnviewer.js, see about.json):
+// Discourse refuses theme JavaScript files over 1 MiB, and the bundle is bigger.
+// It is loaded once, on the first post that has a board, and defines window.PGNV.
+let pgnvLoading;
+function loadPgnViewer() {
+  if (window.PGNV) return Promise.resolve();
+  if (!pgnvLoading) {
+    const url = settings.theme_uploads_local?.pgnviewer || settings.theme_uploads?.pgnviewer;
+    if (!url) return Promise.reject(new Error("PgnViewer asset 'pgnviewer' not found in the theme"));
+    pgnvLoading = loadScript(url).catch((e) => {
+      pgnvLoading = null;
+      throw e;
+    });
+  }
+  return pgnvLoading;
+}
 
 function dashToCamel(str) {
   if (!str) return "";
@@ -69,7 +86,7 @@ function renderPgn(elem) {
 
   elem.dataset.rendered = "true";
 
-  later(() => {
+  loadPgnViewer().then(() => later(() => {
     // Verifica che l'elemento sia ancora nel DOM
     if (!document.getElementById(elem.id)) return;
 
@@ -106,6 +123,9 @@ function renderPgn(elem) {
     } else {
       PGNV.pgnView(elem.id, args);
     }
+  })).catch((e) => {
+    // eslint-disable-next-line no-console
+    console.error("discourse-pgn: cannot load PgnViewer", e);
   });
 }
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# Prepares javascripts/discourse/lib/dist.js (the PgnViewer bundle used by
-# this theme component), building it from a git repository or a local
+# Prepares assets/pgnviewer.js (the PgnViewer bundle used by this theme
+# component, loaded as a theme asset), building it from a git repository or a local
 # checkout, or downloading a published release from npm.
 #
 # Usage:
@@ -31,7 +31,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-DEST="$SCRIPT_DIR/javascripts/discourse/lib/dist.js"
+# A theme asset, not a file under javascripts/: Discourse refuses theme JS
+# files over 1 MiB (the bundle is bigger), while assets may be up to 8 MB.
+DEST="$SCRIPT_DIR/assets/pgnviewer.js"
 PKG="@mliebelt/pgn-viewer"
 
 MODE=""
@@ -183,6 +185,7 @@ esac
 SIZE=$(wc -c < "$BUNDLE")
 echo "Bundle: $SIZE bytes"
 [ "$SIZE" -ge 100000 ] || die "bundle too small ($SIZE bytes), probably not the full bundle"
+[ "$SIZE" -le 8000000 ] || die "bundle too big ($SIZE bytes): Discourse theme assets are limited to 8 MB"
 
 # Patches for Discourse: the bundle is loaded as an ES module (no `this`)
 # and the default CSP forbids eval / new Function().

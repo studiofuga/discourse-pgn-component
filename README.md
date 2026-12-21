@@ -26,7 +26,7 @@ In the component settings you can choose the defaults for every board: `layout` 
 
 ### Updating PgnViewer
 
-The PgnViewer bundle lives in `javascripts/discourse/lib/dist.js`. `prepare-pgnviewer.sh` rebuilds it and applies the patches Discourse needs (ES module and CSP compatibility):
+The PgnViewer bundle lives in `assets/pgnviewer.js` and is loaded as a theme asset (Discourse does not accept theme JavaScript files over 1 MiB, and the bundle is bigger). `prepare-pgnviewer.sh` rebuilds it and applies the patches Discourse needs (ES module and CSP compatibility):
 
     # from a git repository, optionally a branch, tag or commit
     ./prepare-pgnviewer.sh --git https://github.com/mliebelt/pgn-viewer.git --ref main
@@ -38,7 +38,7 @@ The PgnViewer bundle lives in `javascripts/discourse/lib/dist.js`. `prepare-pgnv
     # a published release from npm
     ./prepare-pgnviewer.sh --npm 1.8.3
 
-Building needs git, node and npm with access to the npm registry. The first line of `dist.js` records where the bundle was built from. Then run `./pack.sh` to make the zip to upload.
+Building needs git, node and npm with access to the npm registry. The first line of `assets/pgnviewer.js` records where the bundle was built from. Then run `./pack.sh` to make the zip to upload.
 
 The `lichess` layout is not in a published PgnViewer release yet: build from a checkout that has it.
 
