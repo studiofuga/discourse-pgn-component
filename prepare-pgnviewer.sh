@@ -24,7 +24,8 @@
 #   --keep          keep the temporary build folder
 #   -h, --help      show this help
 #
-# Building needs git, node and npm, plus network access to the npm registry.
+# Building needs git, Node 20.9 or later (18 works with a workaround) and npm,
+# plus network access to the npm registry.
 #
 
 set -euo pipefail
@@ -73,11 +74,28 @@ SOURCE_DESC=""
 
 need() { command -v "$1" >/dev/null 2>&1 || die "'$1' is required"; }
 
+# The pgn-viewer toolchain (webpack-cli 7) wants Node >= 20.9. Node 18 works
+# too, if the Web Crypto API is made global (serialize-javascript needs it).
+check_node() {
+  local ver major
+  ver="$(node -p 'process.versions.node')"
+  major="${ver%%.*}"
+  if [ "$major" -lt 18 ]; then
+    die "Node $ver is too old: pgn-viewer needs Node 20.9 or later (18 works with a workaround)"
+  elif [ "$major" -lt 19 ]; then
+    echo "Warning: Node $ver is older than the 20.9 pgn-viewer asks for; enabling global Web Crypto as a workaround" >&2
+    export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--experimental-global-webcrypto"
+  elif [ "$major" -lt 20 ]; then
+    echo "Warning: Node $ver is older than the 20.9 pgn-viewer asks for; trying anyway" >&2
+  fi
+}
+
 # Builds the bundle in folder $1 and copies it to $BUNDLE.
 # Only webpack is run: the type declarations (npm run build) are not needed here.
 build_tree() {
   local dir="$1"
   need node; need npm
+  check_node
   [ -f "$dir/package.json" ] || die "$dir does not look like pgn-viewer (no package.json)"
   grep -q '"name": *"@mliebelt/pgn-viewer"' "$dir/package.json" \
     || echo "Warning: $dir/package.json is not @mliebelt/pgn-viewer, trying anyway" >&2
