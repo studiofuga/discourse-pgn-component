@@ -24,6 +24,19 @@ For example:
 
 In the component settings you can choose the defaults for every board: `layout` (top, bottom, left, right, lichess), `board_size`, `moves_width`, `moves_gap`, `theme`, `piece_style`, `locale`, `marker` and `inner_coords`. Each one can be overridden per block, see below.
 
+### Sizes from the theme
+
+A theme can set the sizes in its SCSS with CSS variables, on `:root`, `.cooked` or `div.pgn`:
+
+    :root {
+      --pgn-board-size: 400px;
+      --pgn-moves-width: 320px;
+      --pgn-moves-gap: 24px;
+      /* also --pgn-moves-height and --pgn-width */
+    }
+
+They win over the component settings, and the block config wins over them. Board size, moves width and height and width are read once, when the board is drawn: use pixels (or a bare number), as PgnViewer computes its grid in pixels.
+
 ### Updating PgnViewer
 
 The PgnViewer bundle lives in `assets/pgnviewer.js` and is loaded as a theme asset (Discourse does not accept theme JavaScript files over 1 MiB, and the bundle is bigger). `prepare-pgnviewer.sh` rebuilds it and applies the patches Discourse needs (ES module and CSP compatibility):

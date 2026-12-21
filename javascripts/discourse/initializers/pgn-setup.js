@@ -66,6 +66,21 @@ function cssSize(value) {
   return undefined;
 }
 
+// CSS custom properties a theme can define in its SCSS, on an ancestor of the
+// boards (e.g. :root, .cooked or div.pgn):
+//   --pgn-board-size, --pgn-moves-width, --pgn-moves-height, --pgn-width, --pgn-moves-gap
+function themeSizes(elem) {
+  const style = getComputedStyle(elem);
+  const read = (name) => cssSize(style.getPropertyValue(name));
+  return {
+    boardSize: read("--pgn-board-size"),
+    movesWidth: read("--pgn-moves-width"),
+    movesHeight: read("--pgn-moves-height"),
+    width: read("--pgn-width"),
+    gap: read("--pgn-moves-gap"),
+  };
+}
+
 function isFenString(str) {
   const fenRegex = /^[pnbrqkPNBRQK1-8]+(\/[pnbrqkPNBRQK1-8]+){7}(\s+\S+)*$/;
   return fenRegex.test((str || "").trim());
@@ -140,17 +155,19 @@ function renderPgn(elem) {
         args.layout = layout;
       }
     }
-    // Sizes: block config first, then the component settings.
-    const boardSize = cssSize(config.boardSize || settings.board_size);
-    const movesWidth = cssSize(config.movesWidth || settings.moves_width);
-    const movesHeight = cssSize(config.movesHeight);
-    const width = cssSize(config.width);
+    // Sizes: block config first, then the CSS variables of the theme, then the
+    // component settings.
+    const fromTheme = themeSizes(elem);
+    const boardSize = cssSize(config.boardSize) || fromTheme.boardSize || cssSize(settings.board_size);
+    const movesWidth = cssSize(config.movesWidth) || fromTheme.movesWidth || cssSize(settings.moves_width);
+    const movesHeight = cssSize(config.movesHeight) || fromTheme.movesHeight;
+    const width = cssSize(config.width) || fromTheme.width;
     if (boardSize) args.boardSize = boardSize;
     if (movesWidth && !boardOnly) args.movesWidth = movesWidth;
     if (movesHeight && !boardOnly) args.movesHeight = movesHeight;
     if (width) args.width = width;
     // Space between board and moves, used by common/common.scss
-    const gap = cssSize(config.gap || settings.moves_gap);
+    const gap = cssSize(config.gap) || fromTheme.gap || cssSize(settings.moves_gap);
     if (gap) {
       elem.style.setProperty("--pgn-moves-gap", gap);
     }
